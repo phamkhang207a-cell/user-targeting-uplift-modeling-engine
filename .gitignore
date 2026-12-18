@@ -1,0 +1,28 @@
+# Data & artifacts (store on Google Drive, not Git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+outputs/*
+!outputs/.gitkeep
+checkpoints/
+*.pkl
+*.joblib
+*.parquet
+*.faiss
+*.index
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets & local
+.env
+.env.*
+!.env.example
+.DS_Store

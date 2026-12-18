@@ -1,0 +1,6 @@
+# Paths point to Google Drive when running on Colab
+paths:
+  data_raw: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/data/raw
+  data_processed: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/data/processed
+  outputs: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/outputs
+random_state: 42
