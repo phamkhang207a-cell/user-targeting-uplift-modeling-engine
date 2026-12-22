@@ -1,4 +1,9 @@
 # Notebooks
 
-- `00_colab_setup.ipynb` — mount Drive, setup
-- Planned: `01_eda.ipynb`, `02_baseline.ipynb`, `03_meta_learners.ipynb`, `04_evaluation_roi.ipynb`
+Exploration only. Anything that affects results (loading, validation,
+features, models, evaluation, policy) must live in `src/` with tests;
+notebooks call that code, they do not contain the only copy of it.
+
+Planned:
+- `01_data_validation.ipynb` — schema, rates by arm, covariate balance
+  (Checkpoint 1 gate, backed by `src/data/`).

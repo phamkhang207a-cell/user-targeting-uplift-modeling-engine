@@ -1,0 +1,9 @@
+[project]
+name = "user-targeting-uplift-modeling-engine"
+version = "0.1.0"
+description = "Uplift modeling engine for budget-constrained ad targeting on randomized Criteo data"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

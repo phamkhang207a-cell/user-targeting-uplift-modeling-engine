@@ -1,6 +1,41 @@
-# Paths point to Google Drive when running on Colab
+# Project configuration. Paths are relative to the repository root so the
+# project runs locally, in CI, and in Docker. Override per-environment with
+# UPLIFT_DATA_RAW / UPLIFT_DATA_PROCESSED / UPLIFT_OUTPUTS if needed.
 paths:
-  data_raw: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/data/raw
-  data_processed: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/data/processed
-  outputs: /content/drive/MyDrive/projects/user-targeting-uplift-modeling-engine/outputs
+  data_raw: data/raw
+  data_processed: data/processed
+  outputs: outputs
+  reports: reports
+  models: models
+
 random_state: 42
+
+data:
+  name: criteo-uplift
+  # Record the exact release, download date, and SHA-256 checksum in
+  # data/README.md when the file is downloaded. Do not guess them here.
+  expected_file: criteo-uplift-v2.1.csv.gz
+  sample_size: 2000000          # stratified sample; set null for full data
+  sample_stratify_by: [treatment, visit]
+  treatment_col: treatment      # randomized advertising eligibility
+  outcome_col: visit            # primary outcome, locked at Checkpoint 1
+  secondary_outcome_col: conversion
+  feature_cols: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+  forbidden_feature_cols: [treatment, exposure, visit, conversion]
+
+split:
+  test_size: 0.20               # held-out randomized test set, locked
+  validation_size: 0.20         # of the remaining data, for model selection
+  stratify_by: [treatment, visit]
+
+evaluation:
+  primary_metrics: [qini_auuc, uplift_at_k, incremental_visits]
+  uplift_at_k: [0.05, 0.10, 0.20, 0.30, 0.50]
+  bootstrap_iterations: 1000
+
+policy:
+  # Simulated economics only: a visit has no observed monetary value in
+  # Criteo. These scenarios must be labelled as assumptions in every report.
+  budget_fractions: [0.05, 0.10, 0.20, 0.30, 0.50]
+  cost_per_target_scenarios: [0.01, 0.05, 0.10]
+  value_per_incremental_visit_scenarios: [0.10, 0.50, 1.00]
